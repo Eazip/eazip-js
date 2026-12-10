@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Eazip JavaScript SDK",
+  "description": "JavaScript and React SDK for creating ZIP downloads from File, Blob and remote URL sources. Zips locally in the browser with progress, cancel, retry and partial results, or hands large jobs (multi-GB, thousands of URLs, S3 or R2 objects) to Eazip Cloud.",
+  "folders": ["apps/docs/content", "packages/core", "packages/react", "examples"],
+  "excludeFolders": ["test", "apps/docs/app", "apps/docs/components", "apps/docs/lib", ".github", ".claude", "scripts"],
+  "excludeFiles": ["CHANGELOG.md", "RELEASING.md", "SECURITY.md"],
+  "rules": [
+    "In React apps install only @eazip/react and use useEazip() with <EazipTray />; use @eazip/core in other JavaScript apps.",
+    "Use the default local strategy for everyday downloads; use strategy: 'cloud' with a publishable pk_ez_ key for multi-GB archives or thousands of URLs.",
+    "Only publishable pk_ez_ keys belong in browser code. Keep secret API keys on a server and use backend-created sessions when the source list must stay private.",
+    "Local URL sources must allow browser CORS. Failed sources are skipped and reported in the result instead of failing the whole ZIP.",
+    "Import low-level helpers from @eazip/core/local, @eazip/core/cloud or @eazip/core/shared, not from the package root."
+  ]
+}
